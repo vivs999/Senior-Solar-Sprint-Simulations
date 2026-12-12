@@ -1,6 +1,6 @@
 # Solar Sprint Vehicle Simulations
 
-Monte Carlo simulation in Fortran, parallelized with OpenMP, for a Pitsco Solar Sprint car. It models motor torque, drag and friction across thousands of car configurations. The simulation set the car's gearing and predicted the real car's performance within 10%. At the 2025 TSA National Leadership Conference the car ran 4th fastest in the preliminary runs, and the team reached the national semifinals (top 16) in Senior Solar Sprint.
+This is a Monte Carlo simulation of a Pitsco Solar Sprint car, written in Fortran and parallelized with OpenMP. It models motor torque, drag and friction across thousands of car configurations. The simulation set the car's gearing and predicted the real car's performance within 10%. At the 2025 TSA National Leadership Conference the car ran 4th fastest in the preliminary runs, and the team reached the national semifinals (top 16) in Senior Solar Sprint.
 
 Written by Vivaan Rochlani.
 
@@ -24,7 +24,7 @@ gfortran -O2 -fopenmp -o gear_optimizer gear_optimizer.f90
 
 The other programs build the same way, with the file name swapped. The plain command also builds `speed_project.f90`, but two of its OpenMP lines run past 132 characters and gfortran silently truncates them; add `-ffree-line-length-none` so the full directive is read.
 
-Requires `gfortran`; OpenMP (`-fopenmp`) for the Monte Carlo programs.
+You need `gfortran`. The Monte Carlo programs also need OpenMP (`-fopenmp`).
 
 ## Physical model
 
