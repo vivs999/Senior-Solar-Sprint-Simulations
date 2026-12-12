@@ -1,6 +1,6 @@
 # Solar Sprint Vehicle Simulations
 
-Monte Carlo simulation in Fortran, parallelized with OpenMP, for a Pitsco Solar Sprint car. It models motor torque, drag and friction across thousands of car configurations. The simulation set the car's gearing and predicted the real car's performance within 10%. The car was 4th fastest of 16 in Senior Solar Sprint at the 2025 TSA National Leadership Conference.
+Monte Carlo simulation in Fortran, parallelized with OpenMP, for a Pitsco Solar Sprint car. It models motor torque, drag and friction across thousands of car configurations. The simulation set the car's gearing and predicted the real car's performance within 10%. At the 2025 TSA National Leadership Conference the car ran 4th fastest in the preliminary runs, and the team reached the national semifinals (top 16) in Senior Solar Sprint.
 
 Written by Vivaan Rochlani.
 
@@ -13,6 +13,7 @@ Written by Vivaan Rochlani.
 - `terminal_finder.f90`: terminal velocity detector over an extended distance.
 - `speed_project.f90`: early prototype, kept for reference.
 - `elastic_inelastic.f90`: two-cart momentum calculator.
+- `Elementary_Fortran/`: introductory Fortran exercises, not part of the simulations. `variables.f90` assigns and prints integer, real and character variables; `arrays.f90` declares and prints an unassigned 2×2 integer array.
 
 ## Build
 
@@ -21,16 +22,18 @@ gfortran -O2 -fopenmp -o gear_optimizer gear_optimizer.f90
 ./gear_optimizer
 ```
 
+The other programs build the same way, with the file name swapped.
+
 Requires `gfortran`; OpenMP (`-fopenmp`) for the Monte Carlo programs.
 
 ## Physical model
 
-All programs share the same core physics unless noted.
+All car programs except the `speed_project.f90` prototype share the same core physics unless noted.
 
 | Parameter | Value |
 |---|---|
 | Motor | Pitsco 280, linear torque–speed curve |
-| Stall torque | 12.7–13.0 mN·m |
+| Stall torque | 12.0–14.0 mN·m |
 | No-load speed | 5000–5400 RPM at 3 V |
 | Supply | 3 V (2× AA), 1.55 A at max efficiency |
 | Motor efficiency | 60% |
@@ -40,6 +43,6 @@ All programs share the same core physics unless noted.
 | Rolling resistance | μ = 0.004–0.008 (latex on paper) |
 | Aerodynamic drag | Cd = 1.05, A = 25 mm × 100 mm |
 | Guide wire friction | μ = 0.05 on nylon, 30% contact probability |
-| Vehicle mass | 297 g (Monte Carlo baseline) |
-| Course distance | 20 m |
+| Vehicle mass | 297 g (210 g in `gear_optimizer.f90` and `sensitivity.f90`) |
+| Course distance | 20 m (500 m in `terminal_finder.f90`) |
 | Time step | 1 ms (0.1 ms in `terminal_finder.f90`) |
