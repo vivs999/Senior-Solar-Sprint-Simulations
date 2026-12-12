@@ -22,7 +22,7 @@ gfortran -O2 -fopenmp -o gear_optimizer gear_optimizer.f90
 ./gear_optimizer
 ```
 
-The other programs build the same way, with the file name swapped. `speed_project.f90` has OpenMP lines longer than 132 characters; add `-ffree-line-length-none` to build it.
+The other programs build the same way, with the file name swapped. The plain command also builds `speed_project.f90`, but two of its OpenMP lines run past 132 characters and gfortran silently truncates them; add `-ffree-line-length-none` so the full directive is read.
 
 Requires `gfortran`; OpenMP (`-fopenmp`) for the Monte Carlo programs.
 
